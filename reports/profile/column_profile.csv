@@ -1,0 +1,66 @@
+dataset,column,dtype,missing,missing_pct,distinct,example_values
+assistance,assistance_id,int64,0,0.0,900000,1 | 2 | 3
+assistance,household_id,int64,0,0.0,124912,58218 | 99175 | 33325
+assistance,program_id,int64,0,0.0,42,10 | 3 | 11
+assistance,aid_type,str,0,0.0,5,cash | education | ration
+assistance,item_description,str,0,0.0,15,Small enterprise cash grant | School fee support | Emergency food basket
+assistance,quantity,int64,0,0.0,5,1 | 3 | 3
+assistance,value,float64,0,0.0,2707,38400.0 | 17500.0 | 13100.0
+assistance,given_date,str,0,0.0,2012,2025-06-20 | 2025-03-08 | 2026-04-18
+assistance,delivered_by,str,0,0.0,12,Community Mobilizer | Local Volunteer Network | Community Mobilizer
+assistance,is_verified,int64,0,0.0,2,1 | 1 | 0
+assistance,verified_date,str,168223,18.691,2010,2025-06-29 | 2025-03-23 | 2026-08-07
+assistance,remarks,str,337970,37.552,5,Distribution batch verified | Distribution batch verified | Beneficiary signature collected
+assistance,created_at,str,0,0.0,889920,2025-06-20 10:54:44 | 2025-03-08 09:58:35 | 2026-04-18 08:33:07
+donations,donation_id,int64,0,0.0,175000,1 | 2 | 3
+donations,donor_id,int64,0,0.0,8000,3996 | 1222 | 7758
+donations,program_id,int64,0,0.0,42,12 | 32 | 1
+donations,amount,float64,0,0.0,41371,50000.0 | 25000.0 | 50000.0
+donations,currency,str,0,0.0,2,PKR | PKR | PKR
+donations,method,str,0,0.0,4,cash | cash | cash
+donations,reference_no,str,534,0.305,174284,DON-000000001 | DON-000000002 | DON-000000003
+donations,donation_date,str,0,0.0,2013,2024-05-12 | 2025-06-20 | 2022-12-09
+donations,is_recurring,int64,0,0.0,2,0 | 0 | 0
+donations,remarks,str,58248,33.285,6,Flood relief appeal | Corporate CSR installment | Flood relief appeal
+donations,created_at,str,0,0.0,174712,2024-05-12 15:44:39 | 2025-06-20 09:09:37 | 2022-12-09 12:34:47
+donors,donor_id,int64,0,0.0,8000,1 | 2 | 3
+donors,name,str,0,0.0,2525,Pakistan Community Relief Network 1 | Humanity Outreach Pakistan 2 | Akram Soomro
+donors,donor_type,str,0,0.0,3,organization | company | individual
+donors,email,str,466,5.825,7498,donor00001@example.org | donor00002@example.org | donor00003@example.org
+donors,phone,str,1476,18.45,6524,03040498146 | 03697783475 | 03712349026
+donors,city,str,0,0.0,33,Jaffarabad | Hunza | Dera Ghazi Khan
+donors,country,str,0,0.0,6,Pakistan | Pakistan | Pakistan
+donors,is_anonymous,int64,0,0.0,2,0 | 0 | 0
+donors,is_active,int64,0,0.0,2,1 | 1 | 1
+donors,joined_date,str,0,0.0,2032,2026-04-10 | 2023-10-02 | 2026-02-01
+donors,notes,str,3379,42.237,4,Corporate CSR partner | Education-focused donor | In-kind collaboration enquiry
+donors,created_at,str,0,0.0,8000,2026-04-10 14:45:21 | 2023-10-02 10:09:07 | 2026-02-01 10:03:27
+households,household_id,int64,0,0.0,125000,1 | 2 | 3
+households,household_code,str,0,0.0,125000,HH-0000001 | HH-0000002 | HH-0000003
+households,head_name,str,0,0.0,770,Naveed Baloch | Khan Muhammad Ahmed | Tariq Chaudhry
+households,head_cnic,str,2816,2.253,122184,00000-0000001-1 | 00000-0000002-2 | 00000-0000004-4
+households,gender,str,0,0.0,3,M | M | M
+households,district,str,0,0.0,99,Karachi West | Hyderabad | Faisalabad
+households,village,str,0,0.0,854,Karachi West Rural UC 10 | Hyderabad Ward 20 | Faisalabad Peri-urban
+households,phone,str,14901,11.921,108932,03414509809 | 03854021424 | 03385438395
+households,family_size,int64,0,0.0,14,4 | 4 | 6
+households,children_count,int64,0,0.0,14,1 | 1 | 1
+households,monthly_income,float64,1051,0.841,1019,32900.0 | 44900.0 | 18400.0
+households,housing_type,str,0,0.0,4,rented | rented | owned
+households,poverty_category,str,0,0.0,3,poor | vulnerable | ultra_poor
+households,has_disability,int64,0,0.0,2,0 | 0 | 0
+households,registered_date,str,0,0.0,2038,2021-01-06 | 2022-11-19 | 2022-05-12
+households,notes,str,43724,34.979,6,School-aged children at risk | School-aged children at risk | Seasonal agricultural labor
+households,created_at,str,0,0.0,124912,2021-01-06 18:03:29 | 2022-11-19 18:46:33 | 2022-05-12 17:33:43
+programs,program_id,int64,0,0.0,42,1 | 2 | 3
+programs,program_code,str,0,0.0,42,PRG-0001 | PRG-0002 | PRG-0003
+programs,name,str,0,0.0,42,Food Security & Nutrition - National 1 | Community Health Access - National 2 | School Continuity Support - National 3
+programs,sector,str,0,0.0,5,food | health | education
+programs,description,str,0,0.0,5,"Emergency ration parcels, nutrition support and food insecurity response | Primary healthcare, medicines, mother and child health support | School supplies, tuition assistance and student retention"
+programs,target_district,str,0,0.0,31,All Pakistan | All Pakistan | All Pakistan
+programs,budget,float64,0,0.0,35,256000000.0 | 386000000.0 | 53000000.0
+programs,target_households,int64,0,0.0,42,24443 | 12657 | 15738
+programs,start_date,str,0,0.0,41,2022-01-01 | 2023-02-10 | 2024-09-05
+programs,end_date,str,0,0.0,26,2023-04-03 | 2026-09-02 | 2026-10-11
+programs,is_active,int64,0,0.0,2,0 | 0 | 1
+programs,created_at,str,0,0.0,42,2022-01-01 13:47:54 | 2023-02-10 17:38:44 | 2024-09-05 11:01:38

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ngo-impact-analysis"
+version = "0.1.0"
+description = "Reproducible profiling, cleaning, and exploratory analysis for the synthetic Pakistan NGO dataset"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "numpy>=1.24", "matplotlib>=3.7", "seaborn>=0.12", "openpyxl>=3.1"]
+
+[project.scripts]
+ngo-analysis = "ngo_analysis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

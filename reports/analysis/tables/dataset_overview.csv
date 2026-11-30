@@ -1,0 +1,6 @@
+id,dataset,rows,columns,missing_cells,duplicate_rows
+0,assistance,900000,13,507873,0
+1,donations,175000,13,59535,0
+2,donors,8000,12,5358,0
+3,households,125000,17,62735,0
+4,programs,42,12,0,0

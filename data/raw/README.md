@@ -12,7 +12,7 @@
 | `donations.csv` | 175,000 | One donation transaction |
 | `assistance.csv` | 900,000 | One assistance delivery transaction |
 
-Also: `schema.sql` (MySQL clean target schema), `analysis_starter.sql` (SQL questions and queries), `metadata.json`, `generate.py` (reproducibility).
+The Python package and CLI are in `src/ngo_analysis/`. Optional PostgreSQL schema and analysis queries are in `sql/`; setup and commands are documented in the root `README.md`.
 
 ## Relationships
 
@@ -63,4 +63,4 @@ Program-target districts include `All Pakistan` for national programs. Household
 
 ## Reproduce
 
-Use Python 3.10+ and run `python generate.py` in the extracted folder. It regenerates the 5 CSVs with a fixed RNG seed. No external Python packages needed.
+The CSV inputs are included with the project. For profiling, cleaning, and repeatable analysis, install from the project root with `python -m pip install -e .` and run `ngo-analysis all`. That workflow preserves this raw folder and writes cleaned files and reports to the configured output paths. The original source generator is not included in this repository.

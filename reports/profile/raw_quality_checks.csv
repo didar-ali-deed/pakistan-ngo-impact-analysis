@@ -1,0 +1,10 @@
+check,violations,status
+negative_donation_amount,251,REVIEW
+zero_donation_amount,161,REVIEW
+negative_assistance_value,1680,REVIEW
+zero_assistance_value,1842,REVIEW
+children_count_ge_family_size,243,REVIEW
+verification_before_delivery,2950,REVIEW
+missing_donation_reference,534,REVIEW
+duplicate_nonempty_donation_reference,182,REVIEW
+invalid_donor_email,37,REVIEW
