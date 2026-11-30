@@ -7,10 +7,15 @@ A reproducible Python project for profiling, cleaning, and exploring the synthet
 - Python 3.10 or newer
 - The packages listed in `pyproject.toml`
 
-From the project root, create/activate a virtual environment if desired, then install the project:
+From the project root, create and activate a virtual environment, then install the requirements. The requirements file also installs this project in editable mode, which makes the `ngo_analysis` package importable:
 
 ```powershell
-python -m pip install -e .
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+```powershell
+python -m pip install -r requirements.txt
 ```
 
 ## Data
@@ -22,26 +27,32 @@ The five raw CSV files belong in `data/raw/`: `households.csv`, `donors.csv`, `p
 Run commands from the project root:
 
 ```powershell
-# Inspect row counts, duplicate keys, missing values, and column profiles
-ngo-analysis profile
+# 1. Inspect raw rows, missing values, duplicates, and source defects
+python scripts/01_profile_data.py
 
-# Create cleaned CSVs under data/cleaned
-ngo-analysis clean
+# 2. Clean the raw CSVs into data/cleaned (raw files remain unchanged)
+python scripts/02_clean_data.py
 
-# Create EDA chart PNGs and summaries under reports/eda
-ngo-analysis eda
+# 3. Validate IDs, relationships, dates, and business rules
+python scripts/03_validate_data.py
 
-# Create decision-ready analysis tables, four charts, and a findings report
-ngo-analysis analyze
+# 4. Create exploratory charts and summaries
+python scripts/04_exploratory_analysis.py
+
+# 5. Create final analysis tables, charts, and findings report
+python scripts/05_generate_report.py
 
 # Run the complete workflow from raw CSVs in one command
 ngo-analysis all
 ```
 
+Run scripts 01 through 05 in order when working step by step. Script 02 preserves raw CSVs; script 03 reports problems as `REVIEW` without stopping the workflow. The optional `--strict` flag on `ngo-analysis validate` returns an error exit status when any check needs review.
+
 Use `ngo-analysis <command> --help` to change input/output folders. For example:
 
 ```powershell
 ngo-analysis clean --input data/raw --output data/cleaned --usd-to-pkr 280
+ngo-analysis validate --input data/cleaned
 ngo-analysis eda --input data/cleaned --output reports/eda
 ngo-analysis analyze --input data/cleaned --output reports/analysis --usd-to-pkr 280
 ngo-analysis all --raw-input data/raw --cleaned-output data/cleaned --output reports --usd-to-pkr 280
@@ -58,6 +69,8 @@ data/cleaned/       Cleaned CSV outputs (`*_cleaned.csv`)
 reports/profile/    Data quality CSV reports
 reports/eda/        Full exploratory analysis charts
 reports/analysis/   Analysis tables, charts, and generated findings report
+reports/validation/ Validation results for the cleaned data
+scripts/            Numbered scripts for each workflow stage
 sql/                PostgreSQL schema and example analysis queries
 docs/               Data dictionary and KPI definitions
 ```
@@ -66,7 +79,7 @@ docs/               Data dictionary and KPI definitions
 
 The SQL files provide an optional PostgreSQL layer. Create tables with `sql/schema.sql`, load the cleaned CSVs in dimension-first order, then run selected queries from `sql/analysis_queries.sql`. The Python workflow remains complete and does not require a database. See [docs/data_dictionary.md](docs/data_dictionary.md) for table grains, KPI definitions, cleaning rules, and limitations.
 
-To run without installing a console command, use `python -m pip install -e .` first, then `ngo-analysis` as above.
+The numbered scripts work from the project root after the requirements installation. The equivalent package commands are available through `ngo-analysis` or `python -m ngo_analysis.cli`.
 
 ## Data caveats
 

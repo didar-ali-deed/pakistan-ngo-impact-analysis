@@ -1,0 +1,15 @@
+check,violations,status
+duplicate_assistance_ids,0,PASS
+duplicate_donation_ids,0,PASS
+duplicate_donor_ids,0,PASS
+duplicate_household_ids,0,PASS
+duplicate_program_ids,0,PASS
+assistance_household_orphans,0,PASS
+assistance_program_orphans,0,PASS
+donation_donor_orphans,0,PASS
+donation_program_orphans,0,PASS
+verification_before_delivery,2950,REVIEW
+program_end_before_start,0,PASS
+children_count_ge_family_size,0,PASS
+zero_assistance_value,1842,REVIEW
+zero_donation_amount,161,REVIEW

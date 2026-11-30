@@ -3,6 +3,7 @@
 !reports/**/*.csv
 __pycache__/
 *.pyc
+src/*.egg-info/
 .ipynb_checkpoints/
 .env
 *.xlsx
