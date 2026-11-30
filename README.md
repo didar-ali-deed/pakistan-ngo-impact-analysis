@@ -99,3 +99,4 @@ The deployment descriptor uses Render's free web service plan. Free services can
 - Assistance records are deliveries; one household can receive multiple deliveries.
 - Donation amounts may be in PKR or USD. Convert with a date-appropriate FX rate before financial comparisons.
 - Program budgets and targets are modeled values and may not reconcile with transaction totals.
+# cfpb-consumer-complaint-analysis
