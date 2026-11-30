@@ -1,6 +1,6 @@
 # Pakistan NGO Impact Analysis
 
-A reproducible Python project for profiling, cleaning, and exploring the synthetic Pakistan NGO datasets. The records are generated for educational use and do not describe real beneficiaries, donors, or NGO outcomes.
+A reproducible Python project for profiling, cleaning, and exploring synthetic Pakistan NGO datasets. It includes a read-only FastAPI service for the generated reports. The records are educational simulations, not real beneficiaries, donors, or NGO outcomes.
 
 ## Requirements
 
@@ -71,6 +71,7 @@ reports/eda/        Full exploratory analysis charts
 reports/analysis/   Analysis tables, charts, and generated findings report
 reports/validation/ Validation results for the cleaned data
 scripts/            Numbered scripts for each workflow stage
+render.yaml         Render FastAPI deployment configuration
 sql/                PostgreSQL schema and example analysis queries
 docs/               Data dictionary and KPI definitions
 ```
@@ -80,6 +81,17 @@ docs/               Data dictionary and KPI definitions
 The SQL files provide an optional PostgreSQL layer. Create tables with `sql/schema.sql`, load the cleaned CSVs in dimension-first order, then run selected queries from `sql/analysis_queries.sql`. The Python workflow remains complete and does not require a database. See [docs/data_dictionary.md](docs/data_dictionary.md) for table grains, KPI definitions, cleaning rules, and limitations.
 
 The numbered scripts work from the project root after the requirements installation. The equivalent package commands are available through `ngo-analysis` or `python -m ngo_analysis.cli`.
+
+## Deploy the FastAPI service on Render
+
+The API serves the generated report and aggregate tables committed under `reports/analysis/`; it does not need the large raw CSVs at runtime and does not rerun the analysis on each request. GitHub Pages cannot run the Python API; use a web service host such as Render.
+
+1. Push the project to GitHub and connect your GitHub account to Render, granting access to this repository.
+2. In Render, choose **New → Blueprint**, select this repository and the `main` branch, then apply the settings from `render.yaml`.
+3. Wait for the deploy to finish and open the service URL shown in Render.
+4. Check `/health`, `/docs`, `/api/summary`, and `/api/tables` on that URL.
+
+The deployment descriptor uses Render's free web service plan. Free services can spin down when idle and take time to wake on the next request. The service URL is public; the API returns aggregate tables and generated charts, not raw record rows. Render can deploy a private GitHub repository after you connect and authorize it. See [Render's FastAPI deployment guide](https://render.com/docs/deploy-fastapi) and [Render Blueprints](https://render.com/docs/blueprint-spec).
 
 ## Data caveats
 
